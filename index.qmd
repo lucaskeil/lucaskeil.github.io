@@ -130,8 +130,8 @@ Companies play a crucial role in achieving global sustainability goals, yet evid
 ## Awards and Grants {#awards}
 
 ::: {.dated}
-- [2026]{.when} [European Accounting Association & OIC Best Paper Award]{}
 - [2026]{.when} [ECONtribute Cluster of Excellence Research Grant (€20,000)]{}
+- [2026]{.when} [European Accounting Association & OIC Best Paper Award (€5,000)]{}
 - [2026]{.when} [TRR 266 Smart Research Ideas Grant (€7,000)]{}
 :::
 
@@ -139,9 +139,9 @@ Companies play a crucial role in achieving global sustainability goals, yet evid
 
 ::: {.dated}
 - [2026]{.when} [European Accounting Association Annual Congress, Prague University of Economics and Business]{}
-- [2025]{.when} [TRR 266 Annual Conference, Humboldt University Berlin]{}
-- [2025]{.when} [5U Conference, University of Mannheim]{}
 - [2025]{.when} [TRR 266 PhD Brown Bag Seminar]{}
+- [2025]{.when} [5U Conference, University of Mannheim]{}
+- [2025]{.when} [TRR 266 Annual Conference, Humboldt University Berlin]{}
 - [2024]{.when} [Co-Creating Tomorrow: A Workshop on Human-AI Collaboration, University of Cologne]{}
 :::
 

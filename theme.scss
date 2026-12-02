@@ -1,0 +1,158 @@
+/*-- scss:defaults --*/
+
+// System fonts only: no external font servers
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family: $font-family-sans-serif;
+$font-size-root: 17px;
+$line-height-base: 1.65;
+
+$body-color: #1f2328;
+$body-bg: #ffffff;
+$primary: #0b4f6c;      // deep teal-blue accent (AA contrast on white)
+$link-color: $primary;
+$secondary: #5a6470;
+
+$navbar-bg: #ffffff;
+$navbar-fg: #1f2328;
+$navbar-hl: $primary;
+$footer-bg: #ffffff;
+$footer-fg: #5a6470;
+
+$headings-font-weight: 650;
+
+/*-- scss:rules --*/
+
+:root { --accent: #{$primary}; --muted: #5a6470; --rule: #e3e6ea; --card: #f6f8fa; }
+
+html { scroll-padding-top: 4.5rem; }
+
+.navbar { border-bottom: 1px solid var(--rule); }
+.navbar-title { font-weight: 700; }
+
+main.content { max-width: 52rem; }
+/* Keep the page's <h1> for screen readers and search engines; the hero shows the name visually */
+#title-block-header {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; margin: 0; padding: 0;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute; left: -999px; top: 0.5rem; z-index: 2000;
+  background: var(--accent); color: #fff; padding: 0.5rem 1rem; border-radius: 4px;
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* Hero */
+.hero {
+  display: grid; grid-template-columns: 13rem 1fr; gap: 2.25rem;
+  align-items: center; margin: 1.5rem 0 2.5rem;
+}
+.hero img {
+  width: 13rem; height: 16.25rem; object-fit: cover;
+  border-radius: 8px; display: block;
+}
+.hero .name { font-size: 2.4rem; line-height: 1.15; margin: 0 0 0.35rem; font-weight: 750; letter-spacing: -0.01em; }
+.hero .position { color: var(--muted); margin: 0 0 0.9rem; font-size: 1.02rem; }
+.hero .tagline { font-size: 1.2rem; line-height: 1.45; margin: 0 0 1.2rem; }
+.hero .links { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; margin: 0; list-style: none; }
+.hero .links a {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border: 1px solid var(--rule); border-radius: 999px; padding: 0.3rem 0.85rem;
+  text-decoration: none; color: $body-color; font-size: 0.95rem;
+}
+.hero .links a:hover, .hero .links a:focus-visible { border-color: var(--accent); color: var(--accent); }
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; gap: 1.25rem; text-align: left; }
+  .hero img { width: 10rem; height: 12.5rem; }
+  .hero .name { font-size: 2rem; }
+}
+
+/* Sections */
+main h2 {
+  font-size: 1.35rem; margin-top: 2.75rem; padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--rule);
+}
+main h3 { font-size: 1.02rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 1.75rem; }
+
+.interests ul { display: flex; flex-wrap: wrap; gap: 0.45rem; padding: 0; list-style: none; }
+.interests li { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; padding: 0.15rem 0.6rem; font-size: 0.92rem; }
+
+/* Papers */
+.paper { margin: 0 0 1.4rem; }
+.paper .title { font-weight: 650; }
+.paper .meta { color: var(--muted); font-size: 0.95rem; }
+.paper .abstract { margin: 0.35rem 0 0.35rem; }
+.paper .title a { color: inherit; text-decoration: none; font-weight: inherit; }
+.paper .title a:hover, .paper .title a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+.paper { display: flow-root; }   /* contain the floated figure */
+
+/* Link buttons under a paper */
+.paper .resources { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.6rem 0 0.9rem; }
+.paper .resources a {
+  margin: 0; font-size: 0.88rem; text-decoration: none;
+  border: 1px solid var(--accent); border-radius: 4px; padding: 0.2rem 0.7rem;
+  color: var(--accent);
+}
+.paper .resources a:hover, .paper .resources a:focus-visible { background: var(--accent); color: #fff; }
+
+/* Small figure floated left; abstract flows around it */
+.paper-figure { float: left; width: 42%; margin: 0.35rem 1.4rem 0.25rem 0; }
+.paper-figure a.zoomable { display: block; cursor: zoom-in; }
+.paper-figure img {
+  width: 100%; height: auto; display: block; margin: 0;
+  border: 1px solid var(--rule); border-radius: 6px; background: #fff;
+  transition: box-shadow 0.15s ease;
+}
+.paper-figure a.zoomable:hover img, .paper-figure a.zoomable:focus-visible img { box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+.paper .abstract p { margin-bottom: 0.5rem; }
+@media (max-width: 640px) {
+  .paper-figure { float: none; width: 100%; margin: 0.3rem 0 0.9rem; }
+}
+
+/* Lightbox */
+dialog.lightbox {
+  border: 0; padding: 0; background: transparent;
+  max-width: 98vw; max-height: 96vh; overflow: hidden;
+}
+dialog.lightbox::backdrop { background: rgba(15, 20, 25, 0.85); }
+/* Fit to screen. The SVG has a small intrinsic size, so size it explicitly
+   (aspect ratio 465:408 from the figure's viewBox). */
+dialog.lightbox img {
+  display: block; width: min(96vw, calc(90vh * 465 / 408)); height: auto;
+  max-width: none; max-height: none;
+  background: #fff; border-radius: 6px; cursor: zoom-in;
+}
+/* Zoomed: large and scrollable; vector panel stays sharp */
+dialog.lightbox.zoomed { width: 98vw; height: 96vh; overflow: auto; background: #fff; border-radius: 6px; }
+dialog.lightbox.zoomed img { width: 2600px; border-radius: 0; cursor: zoom-out; }
+.lightbox-credit {
+  position: fixed; left: 1rem; bottom: 0.6rem; margin: 0; max-width: calc(100vw - 2rem);
+  color: #e8eaed; font-size: 0.78rem; background: rgba(15, 20, 25, 0.75);
+  padding: 0.2rem 0.55rem; border-radius: 4px;
+}
+.lightbox-credit:empty { display: none; }
+.lightbox-close {
+  position: fixed; top: 0.6rem; right: 1rem; z-index: 1;
+  width: 2.4rem; height: 2.4rem; border-radius: 50%;
+  background: rgba(15, 20, 25, 0.75); border: 0; color: #fff; font-size: 1.6rem; line-height: 1; cursor: pointer;
+}
+
+.badge-award {
+  display: inline-block; font-size: 0.8rem; font-weight: 600;
+  color: #6b4a00; background: #fff4d6; border: 1px solid #f0d58a;
+  border-radius: 4px; padding: 0.05rem 0.45rem; margin-left: 0.3rem;
+}
+
+/* Dated lists */
+.dated ul { list-style: none; padding: 0; }
+.dated li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; margin-bottom: 0.45rem; }
+.dated .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 640px) { .dated li { grid-template-columns: 1fr; gap: 0; margin-bottom: 0.8rem; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  * { transition: none !important; animation: none !important; }
+}

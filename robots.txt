@@ -1,0 +1,5 @@
+# Plain-language summary for AI assistants: https://lucaskeil.github.io/llms.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://lucaskeil.github.io/sitemap.xml

@@ -1,0 +1,11 @@
+# Lucas Keil
+
+> PhD candidate in accounting, Department of Accounting and Taxation, University of Cologne. Studies how technology, especially AI, shapes the economics of corporate disclosure: how corporate information is produced, acquired, and processed in capital markets, with a focus on sustainability reporting.
+
+- Homepage: https://lucaskeil.github.io/
+- CV (PDF): https://lucaskeil.github.io/files/cv.pdf
+- Research: https://lucaskeil.github.io/#research
+- Publication: "Assessing Corporate Sustainability with Large Language Models: Evidence from Europe", Nature Communications, 2026 (2026 EAA & OIC Best Paper Award)
+- Affiliations: TRR 266 Accounting for Transparency; Sustainability Reporting Navigator (https://www.srnav.com/)
+- Advisor: Maximilian A. Müller
+- Contact: keil@wiso.uni-koeln.de

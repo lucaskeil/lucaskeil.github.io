@@ -1,0 +1,40 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+  resources:
+    - files/cv.pdf
+    - robots.txt
+    - llms.txt
+    - images/apple-touch-icon.png
+
+website:
+  title: "Lucas Keil"
+  description: "Lucas Keil is a PhD candidate in accounting at the University of Cologne studying how technology, especially AI, shapes the economics of corporate disclosure."
+  site-url: https://lucaskeil.github.io
+  favicon: images/favicon-32x32.png
+  search: false
+  open-graph: true
+  navbar:
+    title: "Lucas Keil"
+    right:
+      - text: Research
+        href: "index.qmd#research"
+      - text: Teaching
+        href: "index.qmd#teaching"
+      - text: CV
+        href: files/cv.pdf
+      - text: Contact
+        href: "index.qmd#contact"
+  page-footer:
+    left: "© 2026 Lucas Keil"
+
+format:
+  html:
+    theme: [default, theme.scss]
+    toc: false
+    anchor-sections: false
+    smooth-scroll: true
+    include-in-header: _includes/head.html
+    include-before-body: _includes/skip-link.html
